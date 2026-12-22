@@ -68,9 +68,9 @@ flowchart TD
 |---|---|
 | [`app/`](app) | Android: Compose UI, ViewModels, Room, Koin wiring |
 | [`domain/`](domain) | Pure Kotlin: models, rules, use cases, repository interfaces |
-| [`../../Downloads/stoneloop-repo-files (1)/docs/PRD.md`](docs/PRD.md) | The product spec, with an ID for every rule |
+| [`docs/PRD.md`](docs/PRD.md) | The product spec, with an ID for every rule |
 | [`CLAUDE.md`](CLAUDE.md) | Project rules for Claude Code |
-| [`../../Downloads/stoneloop-repo-files (1)/.claude/skills`](../../Downloads/stoneloop-repo-files%20(1)/.claude/skills) | Skills for repeated jobs: `tdd-feature-loop`, `mvi-screen`, `room-data-layer`, `prd-traceability` |
+| [`.claude/skills`](.claude/skills) | Skills for repeated jobs: `tdd-feature-loop`, `mvi-screen`, `room-data-layer`, `prd-traceability` |
 
 ## Building and testing
 
