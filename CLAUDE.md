@@ -1,7 +1,7 @@
 # Stoneloop
 
 A day planner for one person: tasks go in a jar by size, get a time on a 24-hour wheel,
-and an evening review carries or drops what's unfinished. The spec is `docs`.
+and an evening review carries or drops what's unfinished. The spec is `docs/PRD.md`.
 Every rule there has an ID (J1-J7, W1-W9, S1-S4, D1-D4, R1-R6, P1-P3, L1-L2). Read it before any change.
 
 ## Where this project is going
@@ -13,7 +13,8 @@ Every rule there has an ID (J1-J7, W1-W9, S1-S4, D1-D4, R1-R6, P1-P3, L1-L2). Re
 - Kotlin, Jetpack Compose, single activity. minSdk 26 (Android 8.0).
 - Storage: Room. Dependency injection: Koin.
 - UI: MVI. One State, Intents and a reducer per screen, in the ViewModel.
-- Tests: JUnit 4, MockK, Turbine for flows.
+- Tests: JUnit 4, hand-written fakes, Turbine for flows. No mocking library.
+  Fakes implement the `:domain` interfaces and live in test sources.
 - App id: `app.stoneloop`. Never change it.
 - Don't add a library that isn't listed here without asking first.
 
@@ -37,12 +38,22 @@ Every rule there has an ID (J1-J7, W1-W9, S1-S4, D1-D4, R1-R6, P1-P3, L1-L2). Re
 4. Every change names the PRD rule it serves, in the test name or the commit message.
 5. Small steps: one rule or one use case at a time.
 
-Skills in `../../Downloads/stoneloop-repo-files/.claude/skills` cover the repeated jobs: `tdd-feature-loop`, `mvi-screen`,
+Skills in `.claude/skills/` cover the repeated jobs: `tdd-feature-loop`, `mvi-screen`,
 `room-data-layer`, `prd-traceability`.
 
 ## Out of scope for win 1 (PRD section 3)
 No automatic placement, no dragging arcs, no breaks, no history screen, no editable jar limits,
 no notifications or reminders, no sync or accounts, no iOS, desktop or web.
+The first one planned after win 1 is a review reminder about 1 hour before the sleep window
+(PRD section 3). Don't build it now.
+
+## Why these choices (Wilfried's decisions, Dec 21)
+- **MVI over MVVM:** his preference. Intents keep the code cleaner than one function per action.
+- **Fakes over a mocking library:** fakes move to shared Kotlin Multiplatform tests at win 2;
+  MockK runs on the JVM only. (He first picked MockK, then switched.)
+- **Room and Koin:** both work in Kotlin Multiplatform, so win 2 needs no storage or DI migration.
+- **Plain Android first:** one released app is the first win; iOS follows in win 2.
+- **Review reminder later:** kept out of win 1 (decided Dec 21).
 
 ## Commands
 - `./gradlew :domain:test` - domain tests (also runs in Claude Code on the web).

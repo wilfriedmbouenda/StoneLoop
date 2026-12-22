@@ -157,7 +157,7 @@ All points settled. PRD review finished Dec 21.
 - Domain code (models, rules, use cases, repository interfaces) in its own pure Kotlin `:domain` module, which the `:app` module depends on (decided Dec 21).
 - Storage: Room, which also runs in Kotlin Multiplatform, so win 2 needs no storage migration (decided Dec 21).
 - Dependency injection: Koin, which works in both the Android app and the later multiplatform one (decided Dec 21).
-- Also decided Dec 21: minSdk 26, MVI, JUnit 4 with MockK and Turbine, an injected clock, app id app.stoneloop. The full list is in CLAUDE.md.
+- Also decided Dec 21: minSdk 26, MVI, JUnit 4 with hand-written fakes and Turbine (fakes replaced MockK on Dec 21), an injected clock, app id app.stoneloop. The full list is in CLAUDE.md.
 - Test-first: tests on repository and use case interfaces, maybe ViewModels, before implementation.
 - Built with Claude Code on the web. Note: its default network can't download the Android SDK,
   so Android builds and UI checks run on Wilfried's machine; shared logic tests run in the cloud.
