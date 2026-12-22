@@ -1,6 +1,6 @@
 # Stoneloop
 
-<img src="../../Downloads/stoneloop-repo-files%20(1)/docs/images/stoneloop-hero.png" alt="Stoneloop logo: a 24-hour ring with three green stones" width="240" align="right">
+<img src="/docs/images/stoneloop-hero.png" alt="Stoneloop logo: a 24-hour ring with three green stones" width="240" align="right">
 
 Stoneloop is a native Android day planner for one person. You pick a few tasks for the day, give
 each a size, and place them on a 24-hour wheel yourself.
