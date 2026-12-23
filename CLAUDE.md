@@ -13,8 +13,12 @@ Every rule there has an ID (J1-J7, W1-W9, S1-S4, D1-D4, R1-R6, P1-P3, L1-L2). Re
 - Kotlin, Jetpack Compose, single activity. minSdk 26 (Android 8.0).
 - Storage: Room. Dependency injection: Koin.
 - UI: MVI. One State, Intents and a reducer per screen, in the ViewModel.
-- Tests: JUnit 4, hand-written fakes, Turbine for flows. No mocking library.
-  Fakes implement the `:domain` interfaces and live in test sources.
+- Tests: hand-written fakes, Turbine for flows, kotlinx-coroutines-test for coroutines.
+  No mocking library. Fakes implement the `:domain` interfaces and live in test sources.
+- `:domain` tests use only KMP-safe test dependencies, from day one: kotlin.test (runner and
+  assertions), hand-written fakes, kotlinx-coroutines-test, Turbine. No JUnit 4 imports,
+  MockK, Mockito, Truth or Hamcrest in `:domain` (they run on the JVM only).
+  `:app` tests may use JUnit 4.
 - App id: `app.stoneloop`. Never change it.
 - Don't add a library that isn't listed here without asking first.
 
@@ -51,6 +55,8 @@ The first one planned after win 1 is a review reminder about 1 hour before the s
 - **MVI over MVVM:** his preference. Intents keep the code cleaner than one function per action.
 - **Fakes over a mocking library:** fakes move to shared Kotlin Multiplatform tests at win 2;
   MockK runs on the JVM only. (He first picked MockK, then switched.)
+- **KMP-safe test dependencies in `:domain` (Dec 22):** at win 2 the domain tests move to
+  shared code unchanged and can run on iOS. Cost: every fake is written by hand.
 - **Room and Koin:** both work in Kotlin Multiplatform, so win 2 needs no storage or DI migration.
 - **Plain Android first:** one released app is the first win; iOS follows in win 2.
 - **Review reminder later:** kept out of win 1 (decided Dec 21).
